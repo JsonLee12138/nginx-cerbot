@@ -1,0 +1,14 @@
+# HTTP-only — used during certificate bootstrap
+server {
+    listen 80;
+    server_name DOMAIN_PLACEHOLDER;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 200 "certificate not yet issued";
+        add_header Content-Type text/plain;
+    }
+}
